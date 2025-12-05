@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    container_name: tg-wordcloud
+    # Mount the current directory to /app so:
+    # 1. The script can read .env
+    # 2. 'messages.txt' and 'wordcloud-500.png' are saved back to your host machine
+    # 3. The 'session_name.session' file persists on your host
+    volumes:
+      - .:/app
+
+    # Enable interactive mode for the initial Telegram login code input
+    stdin_open: true
+    tty: true
+
+    # Default command (you can change this to run the generator)
+    command: python src/get_messages.py
